@@ -1,65 +1,283 @@
+// "use client";
+
+// import { useState } from "react";
+// import Image from "next/image";
+// import { useRouter } from "next/navigation";
+
+// export default function Home() {
+//   const [hovered, setHovered] = useState<"studio" | "sisters" | null>(null);
+//   const router = useRouter();
+
+//   return (
+//     <main className="h-screen flex overflow-hidden font-playfair">
+
+//       {/* STUDIO ASHBY */}
+//       <div
+//         onMouseEnter={() => setHovered("studio")}
+//         onMouseLeave={() => setHovered(null)}
+//         onClick={() => router.push("/studio-ashby")}
+//         className="relative w-1/2 cursor-pointer"
+//       >
+//         {/* Image (always there, just hidden initially) */}
+//         <Image
+//           src="/images/studio.jpg"
+//           alt="Studio Ashby"
+//           fill
+//           className={`object-cover transition-opacity duration-700 ease-out
+//             ${hovered === "studio" ? "opacity-100" : "opacity-0"}
+//           `}
+//         />
+
+//         {/* Background Color Layer */}
+//         <div
+//           className={`absolute inset-0 transition-opacity duration-700 ease-out
+//             ${hovered === "studio" ? "opacity-0" : "opacity-100"}
+//           `}
+//           style={{ backgroundColor: "#6b3f2d" }} // brown
+//         />
+
+//         {/* Text */}
+//         <h1
+//           className={`absolute inset-0 flex items-center justify-center text-6xl md:text-7xl tracking-wide transition-colors duration-700
+//             ${hovered === "studio" ? "text-white" : "text-[#ff8a00]"}
+//           `}
+//         >
+//           STUDIO ASHBY
+//         </h1>
+//       </div>
+
+//       {/* SISTERS */}
+//       <div
+//         onMouseEnter={() => setHovered("sisters")}
+//         onMouseLeave={() => setHovered(null)}
+//         onClick={() => router.push("/sisters")}
+//         className="relative w-1/2 cursor-pointer"
+//       >
+//         {/* Image (always visible for Sisters) */}
+//         <Image
+//           src="/images/sisters.jpg"
+//           alt="Sisters"
+//           fill
+//           className="object-cover"
+//         />
+
+//         {/* Text */}
+//         <h1
+//           className={`absolute inset-0 flex items-center justify-center text-6xl md:text-7xl tracking-wide transition-colors duration-700
+//             ${hovered === "sisters" ? "text-white" : "text-white"}
+//           `}
+//         >
+//           SISTERS
+//         </h1>
+//       </div>
+
+//     </main>
+//   );
+// }
+
+
+// "use client";
+
+// import Image from "next/image";
+// import { useRouter } from "next/navigation";
+// import { useState } from "react";
+
+// export default function Home() {
+//   const router = useRouter();
+//   const [hoverSisters, setHoverSisters] = useState(false);
+
+//   return (
+//     <main className="h-screen flex overflow-hidden font-cormorant">
+
+//       {/* ================= STUDIO ASHBY ================= */}
+//       <div
+//         onClick={() => router.push("/studio-ashby")}
+//         className="relative w-1/2 cursor-pointer"
+//       >
+//         {/* Image always visible */}
+//         <Image
+//           src="/images/studio.jpg"
+//           alt="Studio Ashby"
+//           fill
+//           priority
+//           className="object-cover"
+//         />
+
+//         {/* Stacked text */}
+//         <div className="absolute inset-0 flex items-center justify-center">
+//           <div className="text-white text-[90px] leading-[0.95] tracking-wide text-center">
+//             <div>STU</div>
+//             <div>DIO</div>
+//             <div>ASH</div>
+//             <div>BY</div>
+//           </div>
+//         </div>
+//       </div>
+
+//       {/* ================= SISTERS ================= */}
+//       <div
+//         onMouseEnter={() => setHoverSisters(true)}
+//         onMouseLeave={() => setHoverSisters(false)}
+//         onClick={() => router.push("/sisters")}
+//         className="relative w-1/2 cursor-pointer"
+//       >
+//         {/* Image (hidden by default) */}
+//         <Image
+//           src="/images/sisters.jpg"
+//           alt="Sisters"
+//           fill
+//           className={`object-cover transition-opacity duration-700 ease-out ${
+//             hoverSisters ? "opacity-100" : "opacity-0"
+//           }`}
+//         />
+
+//         {/* Background color */}
+//         <div
+//           className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+//             hoverSisters ? "opacity-0" : "opacity-100"
+//           }`}
+//           style={{ backgroundColor: "#b7aa1e" }}
+//         />
+
+//         {/* Top label */}
+//         <div className="absolute top-12 left-12 text-xs tracking-widest font-inter text-[#2f49d1]">
+//           FURNITURE & ART
+//         </div>
+
+//         {/* Logo */}
+//         <div className="absolute top-10 right-12 w-24 h-24">
+//           <Image
+//             src="/icons/sisters-logo.svg"
+//             alt="Sisters logo"
+//             fill
+//             className="object-contain"
+//           />
+//         </div>
+
+//         {/* Bottom text */}
+//         <div className="absolute bottom-16 left-12 text-[#2f49d1] text-[90px] leading-none">
+//           SISTER
+//         </div>
+//       </div>
+
+//     </main>
+//   );
+// }
+
+
+
+
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
+  const [hovered, setHovered] = useState<"studio" | "sisters" | null>(null);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="h-screen flex overflow-hidden font-cormorant">
+
+      {/* ================= STUDIO ASHBY ================= */}
+      <div
+        onMouseEnter={() => setHovered("studio")}
+        onMouseLeave={() => setHovered(null)}
+        onClick={() => router.push("/studio-ashby")}
+        className="relative w-1/2 cursor-pointer"
+      >
+        {/* Image (fades in on hover) */}
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/images/studio.jpg"
+          alt="Studio Ashby"
+          fill
           priority
+          className={`object-cover transition-opacity duration-700 ease-out ${
+            hovered === "studio" ? "opacity-100" : "opacity-0"
+          }`}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* Background color */}
+        <div
+          className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+            hovered === "studio" ? "opacity-0" : "opacity-100"
+          }`}
+          style={{ backgroundColor: "#6b3f2d" }}
+        />
+
+        {/* Stacked text */}
+        <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+          <div
+            className={`text-[90px] leading-[0.95] tracking-wide text-center transition-colors duration-700 ${
+              hovered === "studio" ? "text-white" : "text-[#ff8a00]"
+            }`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div>STU</div>
+            <div>DIO</div>
+            <div>ASH</div>
+            <div>BY</div>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+
+      {/* ================= SISTERS ================= */}
+      <div
+        onMouseEnter={() => setHovered("sisters")}
+        onMouseLeave={() => setHovered(null)}
+        onClick={() => router.push("/sisters")}
+        className="relative w-1/2 cursor-pointer"
+      >
+        {/* Image (fades in on hover) */}
+        <Image
+          src="/images/sisters.jpg"
+          alt="Sisters"
+          fill
+          className={`object-cover transition-opacity duration-700 ease-out ${
+            hovered === "sisters" ? "opacity-100" : "opacity-0"
+          }`}
+        />
+
+        {/* Background color */}
+        <div
+          className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+            hovered === "sisters" ? "opacity-0" : "opacity-100"
+          }`}
+          style={{ backgroundColor: "#b7aa1e" }}
+        />
+
+        {/* Top label */}
+        <div
+  className={`absolute top-12 left-12 z-10 text-xs tracking-widest font-inter text-[#2f49d1]
+    transition-opacity duration-500 ease-out
+    ${hovered === "sisters" ? "opacity-0" : "opacity-100"}
+  `}
+>
+  FURNITURE & ART
+</div>
+
+
+        {/* Logo */}
+        {/* <div className="absolute top-10 right-12 z-10 w-24 h-24">
+          <Image
+            src="/icons/sisters-logo.svg"
+            alt="Sisters logo"
+            fill
+            className="object-contain"
+          />
+        </div> */}
+
+        {/* Bottom text */}
+        {/* <div className="absolute bottom-16 left-12 z-10 text-[#2f49d1] text-[90px] leading-none">
+          SISTER
+        </div> */}
+        <div
+            className={`absolute bottom-16 left-12 z-10  text-[90px] leading-none ${
+              hovered === "sisters" ? "text-white" : "text-[#2f49d1]"
+            }`}
+          >SISTER</div>
+      </div>
+
+    </main>
   );
 }
