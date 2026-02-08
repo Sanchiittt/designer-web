@@ -109,7 +109,7 @@
 
 import StudioNavbar from "@/components/layout/StudioNavbar";
 import HoverImage from "@/components/ui/HoverImage";
-
+import Footer from "@/components/layout/Footer";
 export default function StudioAshbyPage() {
   return (
     <main className="bg-black text-white overflow-hidden">
@@ -153,26 +153,33 @@ export default function StudioAshbyPage() {
       </div>
 
       {/* FOOTER – ATTACHED */}
-      <footer className="bg-[#6b3f2d] text-white px-12 py-16 text-xs tracking-widest font-inter">
+      {/* <footer className="bg-[#6b3f2d] text-white px-12 py-10 text-xs tracking-widest font-inter">
         <div className="flex justify-between items-center">
           <span className="font-cormorant text-lg">
             STUDIO ASHBY
           </span>
 
           <div className="flex gap-12">
-            <span>CONTACT</span>
-            <span>INSTAGRAM</span>
-            <span>CAREERS</span>
-            <span>SUBSCRIBE</span>
-            <span>PRIVACY POLICY</span>
-          </div>
+  {["CONTACT", "INSTAGRAM", "CAREERS", "SUBSCRIBE", "PRIVACY POLICY"].map(
+    (item) => (
+      <span
+        key={item}
+        className="cursor-pointer transition-opacity duration-300 hover:opacity-50"
+      >
+        {item}
+      </span>
+    )
+  )}
+</div>
+
 
           <div className="text-right text-[10px] opacity-70">
             © 2026 Studio Ashby<br />
             Site by StudioSmall
           </div>
         </div>
-      </footer>
+      </footer> */}
+      <Footer/>
     </main>
   );
 }
