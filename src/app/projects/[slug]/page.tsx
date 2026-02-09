@@ -701,7 +701,7 @@ export default function ProjectPage({ params }: PageProps) {
 
   return (
     <main className="bg-black text-white">
-      <StudioNavbar theme="projects" />
+      <StudioNavbar />
 
       {/* ================= HERO ================= */}
       <section className="relative h-screen">

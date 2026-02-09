@@ -112,7 +112,7 @@ const FRAME_COLORS = [
 export default function ProjectsPage() {
   return (
     <main className="bg-[#f6f1eb] text-black">
-      <StudioNavbar theme="projects" />
+      <StudioNavbar />
 
       <section className="pt-40 px-12 grid grid-cols-3 gap-x-10 gap-y-20">
         {PROJECTS.map((project, i) => (
