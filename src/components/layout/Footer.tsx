@@ -50,6 +50,14 @@ export default function Footer() {
 
         {/* CENTER LINKS */}
         <div className="flex gap-12">
+           <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50"
+           onClick={() => router.push("/projects")}>
+            PROJECTS
+          </span>
+           <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50"
+           onClick={() => router.push("/about")}>
+            ABOUT
+          </span>
           <span
             className="cursor-pointer transition-opacity duration-300 hover:opacity-50"
             onClick={() => router.push("/contact")}
@@ -57,9 +65,7 @@ export default function Footer() {
             CONTACT
           </span>
 
-          <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50">
-            INSTAGRAM
-          </span>
+        
 
           <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50">
             CAREERS

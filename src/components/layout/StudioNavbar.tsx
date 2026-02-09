@@ -257,7 +257,7 @@ export default function StudioNavbar() {
         </div>
 
         {/* CENTER NAV */}
-        <div className="flex items-center justify-center gap-20 font-inter text-[13px]">
+        <div className="flex items-center justify-center gap-10 font-inter text-[13px]">
           {/* LEFT GROUP */}
           <div className="flex gap-8">
             <span
@@ -282,7 +282,7 @@ export default function StudioNavbar() {
             >
               CONTACT
             </span>
-            <span className="cursor-pointer">STORE</span>
+            {/* <span className="cursor-pointer">STORE</span> */}
           </div>
         </div>
 
