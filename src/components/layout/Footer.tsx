@@ -36,9 +36,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import NewsletterModal from "@/components/ui/NewsletterModal";
+import { useState } from "react";
 
 export default function Footer() {
   const router = useRouter();
+  const [open, setOpen] = useState(false);
 
   return (
     <footer className="bg-[#6b3f2d] text-white px-12 py-10 text-xs tracking-widest font-inter">
@@ -67,15 +70,18 @@ export default function Footer() {
 
         
 
-          <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50">
+          <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50"
+          onClick={() => router.push("/careers")}>
             CAREERS
           </span>
 
-          <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50">
+          <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50" 
+          onClick={() => setOpen(true)}>
             SUBSCRIBE
           </span>
 
-          <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50">
+          <span className="cursor-pointer transition-opacity duration-300 hover:opacity-50"
+          onClick={() => router.push("/privacy-policy")}>
             PRIVACY POLICY
           </span>
         </div>
@@ -87,7 +93,9 @@ export default function Footer() {
           Site by StudioSmall
         </div>
       </div>
+      <NewsletterModal open={open} onClose={() => setOpen(false)} />
     </footer>
+    
   );
 }
 
