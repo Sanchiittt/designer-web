@@ -3,7 +3,9 @@
 // ===== 1. UPDATED SCHEMA (schema.ts) =====
 import { InferModel } from "drizzle-orm";
 import {
+  boolean,
   index,
+  integer,
   jsonb,
   pgEnum,
   pgTable,
@@ -15,8 +17,11 @@ import {
 
 // ===== ENUMS =====
 export const UserRole = pgEnum("user_role", ["ADMIN", "USER"]);
-export const VerificationStatus = pgEnum("verification_status", ["PENDING", "APPROVED", "REJECTED"]);
 export const ProjectStatus = pgEnum("project_status", ["DRAFT", "PUBLISHED", "ARCHIVED"]);
+export const ProjectCategory = pgEnum("project_category", [
+  "APARTMENT", "HOUSE", "VILLA", "TOWNHOUSE", "PENTHOUSE", "COMMERCIAL", "OTHER"
+]);
+
 
 // ===== USERS =====
 export const UsersTable = pgTable(
@@ -30,66 +35,75 @@ export const UsersTable = pgTable(
     phone: text("phone"),
     phoneVerified: timestamp("phone_verified", { mode: "date" }),
     role: UserRole("role").default("USER").notNull(),
-    organizationId: uuid("organization_id"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
   },
   (table) => [
     uniqueIndex("users_email_key").on(table.email),
     index("users_name_email_phone_idx").on(table.name, table.email, table.phone),
-    index("users_organization_idx").on(table.organizationId),
   ]
 );
+
+
+// ===== PROJECTS (Main Table) =====
+export const ProjectsTable = pgTable("projects", {
+  id: uuid("id").defaultRandom().primaryKey().notNull(),
+
+  // Required fields
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  featuredImage: text("featured_image").notNull(), // Main thumbnail for homepage
+
+  // Arrays stored as JSON
+  images: jsonb("images").default([]).notNull(), // Array of image URLs
+  furniture: jsonb("furniture").default([]).notNull(), // Array of furniture names
+
+  // Optional fields
+  photographer: text("photographer"),
+  stylist: text("stylist"),
+  location: text("location"),
+  category: ProjectCategory("category").default("APARTMENT"),
+  fullDescription: text("full_description"),
+
+  // Status & visibility
+  status: ProjectStatus("status").default("DRAFT").notNull(),
+  isFeatured: boolean("is_featured").default(false).notNull(),
+  featuredOrder: integer("featured_order"),
+
+  // Admin tracking
+  createdBy: uuid("created_by").references(() => UsersTable.id).notNull(),
+
+  // Timestamps
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  publishedAt: timestamp("published_at"),
+}, (table) => [
+  index("projects_slug_idx").on(table.slug),
+  index("projects_status_idx").on(table.status),
+  index("projects_featured_idx").on(table.isFeatured),
+  index("projects_created_by_idx").on(table.createdBy),
+]);
+
+export const ProjectImagesTable = pgTable("project_images", {
+  id: uuid("id").defaultRandom().primaryKey().notNull(),
+  projectId: uuid("project_id").references(() => ProjectsTable.id, { onDelete: "cascade" }).notNull(),
+  url: text("url").notNull(),
+  altText: text("alt_text"),
+  order: integer("order").default(0).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => [
+  index("project_images_project_idx").on(table.projectId),
+  index("project_images_order_idx").on(table.order),
+]);
+
 
 export type User = InferModel<typeof UsersTable>;
 export type NewUser = InferModel<typeof UsersTable, "insert">;
 
-// ===== PROJECTS =====
-export const ProjectsTable = pgTable(
-  "projects",
-  {
-    id: uuid("id").defaultRandom().primaryKey().notNull(),
-    name: text("name").notNull(),
-    description: text("description"),
-    logo: text("logo"),
-    status: ProjectStatus("status").default("DRAFT").notNull(),
-    coverImage: text("cover_image"),
-    websiteUrl:text("website_url"),
-    bio:text("bio"),
-    slug: text("slug"), // Added for URL-friendly project identification
-    userId: uuid("user_id").notNull(),
-    contentJson: jsonb("content_json"),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at").defaultNow().notNull(),
-  },
-  (table) => [
-    uniqueIndex("projects_slug_key").on(table.slug),
-    index("projects_user_idx").on(table.userId),
-    index("projects_name_idx").on(table.name),
-    index("projects_status_idx").on(table.status),
-    index("projects_created_at_idx").on(table.createdAt),
-  ]
-);
 
-export type Project = InferModel<typeof ProjectsTable>;
-export type NewProject = InferModel<typeof ProjectsTable, "insert">;
 
-// Type definitions for JSON content
-export interface ProjectContentItem {
-  id: string;
-  heading: string;
-  description: string;
-  order?: number;
-}
 
-export interface ProjectContent {
-  sections: ProjectContentItem[];
-  metadata?: {
-    version?: string;
-    lastModified?: string;
-    [key: string]: any;
-  };
-}
 
 // ===== AUTH TABLES (keeping existing) =====
 export const EmailVerificationTokenTable = pgTable(
@@ -134,5 +148,11 @@ export const PasswordResetTokenTable = pgTable(
   ]
 );
 
+
+export type Project = InferModel<typeof ProjectsTable>;
+export type NewProject = InferModel<typeof ProjectsTable, "insert">;
+
+export type ProjectImage = InferModel<typeof ProjectImagesTable>;
+export type NewProjectImage = InferModel<typeof ProjectImagesTable, "insert">;
 
 
