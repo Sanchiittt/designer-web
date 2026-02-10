@@ -1,36 +1,34 @@
-
-
-
-
-
-import type { ReactNode } from "react";
+import { auth } from "@/auth";
+import { Toaster } from "@/components/ui/toaster";
+import type { Metadata } from "next";
+import { SessionProvider } from "next-auth/react";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import { Cormorant_Garamond, Inter } from "next/font/google";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300"],
-  variable: "--font-cormorant",
-});
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
 });
 
-export default function RootLayout({
+export const metadata: Metadata = {
+  title: "Document Management System",
+  description: "We're here to Increase your Productivity",
+};
+
+export default async function RootLayout({
   children,
 }: {
-  children: ReactNode;
+  children: React.ReactNode;
 }) {
+  const session = await auth();
+
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
-      <body className="antialiased">
-        {/* Page transition wrapper */}
-        <div className="page-wrapper transition-opacity duration-500 ease-in-out">
-          {children}
-        </div>
-      </body>
-    </html>
+    <SessionProvider session={session}>
+      <html lang="en">
+        <body className={inter.className}>
+            {children} <Toaster />
+        </body>
+      </html>
+    </SessionProvider>
   );
 }
