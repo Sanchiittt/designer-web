@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
 import { RegisterUserSchema, Role } from "@/validaton-schema";
-import { Eye, EyeOff, Lock, Mail, User } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
@@ -98,7 +98,7 @@ const RegisterForm = ({ text, role }: RegisterFormProps) => {
                     <FormLabel className="text-left font-medium text-custom-slate">Full Name</FormLabel>
                     <FormControl>
                       <div className="relative group">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 text-custom-slate h-5 w-5 group-hover:text-dark-blue transition-colors duration-200" />
+                   
                         <Input
                           {...field}
                           className="h-12  w-full rounded-lg border-custom-slate/30 focus:border-dark-blue focus:ring-1 focus:ring-dark-blue transition-all duration-200"
@@ -120,7 +120,7 @@ const RegisterForm = ({ text, role }: RegisterFormProps) => {
                     <FormLabel className="text-left font-medium text-custom-slate">Email Address</FormLabel>
                     <FormControl>
                       <div className="relative group">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-custom-slate h-5 w-5 group-hover:text-dark-blue transition-colors duration-200" />
+                        
                         <Input
                           {...field}
                           className="h-12  w-full rounded-lg border-custom-slate/30 focus:border-dark-blue focus:ring-1 focus:ring-dark-blue transition-all duration-200"
@@ -171,7 +171,7 @@ const RegisterForm = ({ text, role }: RegisterFormProps) => {
                     <FormLabel className="text-left font-medium text-custom-slate">Password</FormLabel>
                     <FormControl>
                       <div className="relative group">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-custom-slate h-5 w-5 group-hover:text-dark-blue transition-colors duration-200" />
+                        
                         <Input
                           {...field}
                           className="h-12  pr-10 w-full rounded-lg border-custom-slate/30 focus:border-dark-blue focus:ring-1 focus:ring-dark-blue transition-all duration-200"

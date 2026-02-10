@@ -13,6 +13,12 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+
+				  white: '#FEFEFE',
+        'light-gray': '#E7E9F0',
+        'dark-blue': '#051747',
+        'custom-slate': '#535F80', // Renamed to avoid conflict with Tailwind's slate
+        'custom-purple': '#081F62', // Renamed to avoid conflict
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

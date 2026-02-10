@@ -114,7 +114,7 @@ if ("success" in result) {
                   <FormItem>
                     <div className="text-sm font-medium text-custom-slate">Email</div>
                     <div className="relative group">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-custom-slate h-5 w-5 group-hover:text-dark-blue transition-colors duration-200" />
+                    
                       <FormControl>
                         <Input
                           {...field}
@@ -137,7 +137,7 @@ if ("success" in result) {
                   <FormItem>
                     <div className="text-sm font-medium text-custom-slate">Password</div>
                     <div className="relative group">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-custom-slate h-5 w-5 group-hover:text-dark-blue transition-colors duration-200" />
+                  
                       <FormControl>
                         <Input
                           {...field}
