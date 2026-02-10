@@ -9,7 +9,6 @@ import { findUserById } from "./actions/user";
 import { db } from "./db";
 
 export type ExtendedUser = DefaultSession["user"] & {
-  id?: string;
   role: Role;
 };
 
