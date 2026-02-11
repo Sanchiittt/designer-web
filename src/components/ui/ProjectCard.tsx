@@ -4,59 +4,7 @@
 
 
 
-// "use client";
 
-// import Image from "next/image";
-// import { motion } from "framer-motion";
-
-// type Props = {
-//   src: string;
-//   title: string;
-//   frameColor: string;
-// };
-
-// export default function ProjectCard({ src, title, frameColor }: Props) {
-//   return (
-//     <motion.div
-//       initial={{ opacity: 0, y: 20 }}
-//       whileInView={{ opacity: 1, y: 0 }}
-//       viewport={{ once: true, margin: "-120px" }}
-//       transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-//       className="group"
-//     >
-//       {/* IMAGE + FRAME */}
-//       <div className="relative">
-//         {/* FRAME (OUTSIDE IMAGE) */}
-//         <div
-//           className="absolute inset-[-14px] opacity-0 
-//                      transition-opacity duration-[600ms]
-//                      ease-[cubic-bezier(0.4,0,0.2,1)]
-//                      group-hover:opacity-100"
-//           style={{ backgroundColor: frameColor }}
-//         />
-
-//         {/* IMAGE */}
-//         <div className="relative z-10 overflow-hidden bg-[#f6f1eb]">
-//           <Image
-//             src={src}
-//             alt={title}
-//             width={800}
-//             height={600}
-//             className="w-full h-auto object-cover
-//                        transition-transform duration-[600ms]
-//                        ease-[cubic-bezier(0.4,0,0.2,1)]
-//                        group-hover:scale-[1.02]"
-//           />
-//         </div>
-//       </div>
-
-//       {/* CAPTION */}
-//       <p className="mt-4 text-center text-[11px] tracking-widest text-[#7a5a48]">
-//         {title}
-//       </p>
-//     </motion.div>
-//   );
-// }
 
 
 
@@ -65,62 +13,70 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 type Props = {
   src: string;
   title: string;
-  slug: string;
-  frameColor: string;
+  href: string;
+  frameColor?: string;
 };
 
 export default function ProjectCard({
   src,
   title,
-  slug,
-  frameColor,
+  href,
+  frameColor = "#7a5a48",
 }: Props) {
-  const router = useRouter();
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-120px" }}
-      transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-      className="group cursor-pointer"
-      onClick={() => router.push(`/projects/${slug}`)}
-    >
-      {/* IMAGE + FRAME */}
-      <div className="relative">
-        {/* FRAME (OUTSIDE IMAGE – DOES NOT HIDE CAPTION) */}
+    <Link href={href} className="block group">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-120px" }}
+        transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+        className="cursor-pointer"
+      >
+        {/* FIXED FRAME CONTAINER */}
         <div
-          className="absolute inset-[-14px] opacity-0
-                     transition-opacity duration-[700ms]
-                     ease-[cubic-bezier(0.4,0,0.2,1)]
-                     group-hover:opacity-100"
-          style={{ backgroundColor: frameColor }}
-        />
-
-        {/* IMAGE */}
-        <div className="relative z-10 overflow-hidden bg-[#f6f1eb]">
-          <Image
-            src={src}
-            alt={title}
-            width={800}
-            height={600}
-            className="w-full h-auto object-cover
-                       transition-transform duration-[600ms]
-                       ease-[cubic-bezier(0.4,0,0.2,1)]
-                       group-hover:scale-[1.02]"
+          className="relative bg-[#f6f1eb]"
+          style={{
+            padding: "12px", // ✅ FIXED padding (no animation)
+          }}
+        >
+          {/* FRAME OVERLAY (NO LAYOUT SHIFT) */}
+          <div
+            className="
+              absolute inset-0 pointer-events-none
+              opacity-0 transition-opacity duration-700 ease-out
+              group-hover:opacity-100
+            "
+            style={{
+              backgroundColor: frameColor,
+            }}
           />
-        </div>
-      </div>
 
-      {/* CAPTION */}
-      <p className="mt-4 text-center text-[11px] tracking-widest text-[#7a5a48]">
-        {title}
-      </p>
-    </motion.div>
+          {/* IMAGE */}
+          <div className="relative z-10 overflow-hidden">
+            <Image
+              src={src}
+              alt={title}
+              width={800}
+              height={600}
+              className="
+                w-full h-auto object-cover
+                transition-transform duration-700 ease-out
+                group-hover:scale-[1.015]
+              "
+            />
+          </div>
+        </div>
+
+        {/* CAPTION */}
+        <p className="mt-4 text-center text-[11px] tracking-widest text-[#7a5a48] uppercase">
+          {title}
+        </p>
+      </motion.div>
+    </Link>
   );
 }
