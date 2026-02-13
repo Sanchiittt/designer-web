@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import StudioNavbar from "@/components/layout/StudioNavbar";
 import Footer from "@/components/layout/Footer";
 import ProjectCard from "@/components/ui/ProjectCard";
+import ProjectCardSkeleton from "@/components/ui/ProjectCardSkeleton";
 
 
 
@@ -39,9 +40,22 @@ export default function ProjectsPage() {
       });
   }, []);
 
-  if (loading) {
-    return <p className="pt-40 text-center">Loading projects…</p>;
-  }
+ if (loading) {
+  return (
+    <main className="bg-[#f6f1eb] text-black">
+      <StudioNavbar />
+
+      <section className="pt-40 px-12 grid grid-cols-3 gap-x-10 gap-y-20">
+        {Array.from({ length: 9 }).map((_, i) => (
+          <ProjectCardSkeleton key={i} />
+        ))}
+      </section>
+
+      <Footer />
+    </main>
+  );
+}
+
 
   return (
     <main className="bg-[#f6f1eb] text-black">

@@ -1,85 +1,9 @@
-// "use client";
 
-// import { useState } from "react";
-// import { useRouter } from "next/navigation";
 
-// export default function NewProjectPage() {
-//   const router = useRouter();
 
-//   const [title, setTitle] = useState("");
-//   const [slug, setSlug] = useState("");
-//   const [description, setDescription] = useState("");
-//   const [featuredImage, setFeaturedImage] = useState("");
 
-//   async function handleSubmit(e: React.FormEvent) {
-//     e.preventDefault();
 
-//     const res = await fetch("/api/admin/projects", {
-//       method: "POST",
-//       headers: { "Content-Type": "application/json" },
-//       body: JSON.stringify({
-//         action: "create",
-//         title,
-//         slug,
-//         description,
-//         featuredImage,
-//         status: "PUBLISHED",
-//       }),
-//     });
 
-//     if (res.ok) {
-//       router.push("/dashboard/admin/projects");
-//     } else {
-//       alert("Failed to create project");
-//     }
-//   }
-
-//   return (
-//     <form
-//       onSubmit={handleSubmit}
-//       className="max-w-xl p-6 space-y-4"
-//     >
-//       <h1 className="text-2xl font-semibold">
-//         Create Project
-//       </h1>
-
-//       <input
-//         placeholder="Title"
-//         className="w-full border p-2"
-//         value={title}
-//         onChange={e => setTitle(e.target.value)}
-//       />
-
-//       <input
-//         placeholder="Slug (st-james-park)"
-//         className="w-full border p-2"
-//         value={slug}
-//         onChange={e => setSlug(e.target.value)}
-//       />
-
-//       <textarea
-//         placeholder="Description"
-//         className="w-full border p-2"
-//         value={description}
-//         onChange={e => setDescription(e.target.value)}
-//       />
-
-//       <input
-//         placeholder="Featured Image URL"
-//         className="w-full border p-2"
-//         value={featuredImage}
-//         onChange={e => setFeaturedImage(e.target.value)}
-//       />
-
-//       <button
-//         type="submit"
-//         className="bg-black text-white px-4 py-2"
-//       >
-//         Create
-//       </button>
-//     </form>
-//   );
-// }
 
 
 
@@ -135,11 +59,19 @@ export default function NewProjectPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f3eee8] px-8 py-24">
+    <main className="
+      min-h-screen 
+      bg-gradient-to-b 
+      from-[#f3eee8] 
+      via-[#efe7dd] 
+      to-[#e9dfd4] 
+      px-8 
+      py-16
+    ">
       <div className="max-w-5xl mx-auto">
 
         {/* Header */}
-        <div className="mb-16">
+        <div className="mb-10">
           <h1 className="text-4xl font-cormorant tracking-wide text-[#2a2a2a]">
             Create Project
           </h1>
@@ -149,16 +81,27 @@ export default function NewProjectPage() {
         </div>
 
         {/* Card */}
-        <div className="bg-white shadow-[0_20px_60px_rgba(0,0,0,0.06)] p-16">
+        <div className="
+          bg-[#fbf8f4]
+          border border-[#e4dbd2]
+          shadow-[0_30px_80px_rgba(0,0,0,0.05)]
+          rounded-2xl
+          p-10
+        ">
+          <form onSubmit={handleSubmit} className="space-y-8">
 
-          <form onSubmit={handleSubmit} className="space-y-14">
-
-            {/* Basic Info */}
+            {/* Project Info */}
             <SectionTitle title="Project Information" />
 
-            <div className="grid grid-cols-2 gap-10">
+            <div className="grid grid-cols-2 gap-6">
               <Input label="Title" value={title} onChange={setTitle} required />
-              <Input label="Slug" value={slug} onChange={setSlug} placeholder="st-james-park" required />
+              <Input
+                label="Slug"
+                value={slug}
+                onChange={setSlug}
+                placeholder="st-james-park"
+                required
+              />
             </div>
 
             <Textarea
@@ -175,10 +118,10 @@ export default function NewProjectPage() {
               placeholder="/images/projects/st-james-park/1.jpg"
             />
 
-            {/* Metadata */}
+            {/* Details */}
             <SectionTitle title="Project Details" />
 
-            <div className="grid grid-cols-2 gap-10">
+            <div className="grid grid-cols-2 gap-8">
               <Select
                 label="Category"
                 value={category}
@@ -202,7 +145,7 @@ export default function NewProjectPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-10">
+            <div className="grid grid-cols-2 gap-8">
               <Input label="Photographer" value={photographer} onChange={setPhotographer} />
               <Input label="Stylist" value={stylist} onChange={setStylist} />
             </div>
@@ -215,24 +158,44 @@ export default function NewProjectPage() {
               placeholder="Dining Chair, Marble Table, Pendant Lamp"
             />
 
-            {/* Buttons */}
-            <div className="flex justify-between items-center pt-10 border-t border-[#eee]">
-
+            {/* Footer */}
+            <div className="flex justify-between items-center pt-10 border-t border-[#e4dbd2]">
               <button
                 type="button"
                 onClick={() => router.back()}
-                className="text-sm tracking-widest uppercase text-[#6b3f2d] hover:opacity-70 transition"
+                className="
+                  text-sm 
+                  tracking-widest 
+                  uppercase 
+                  text-[#6b3f2d] 
+                  underline 
+                  underline-offset-4 
+                  hover:opacity-70 
+                  transition
+                "
               >
                 Cancel
               </button>
 
               <button
                 type="submit"
-                className="px-10 py-4 bg-[#2a2a2a] text-white tracking-widest text-xs uppercase hover:bg-black transition duration-300"
+                className="
+                  px-12 
+                  py-4 
+                  bg-[#6b3f2d] 
+                  text-white 
+                  tracking-widest 
+                  text-xs 
+                  uppercase 
+                  rounded-full
+                  hover:bg-[#5a3325]
+                  shadow-[0_10px_30px_rgba(0,0,0,0.15)]
+                  transition-all 
+                  duration-300
+                "
               >
                 Create Project
               </button>
-
             </div>
 
           </form>
@@ -246,19 +209,21 @@ export default function NewProjectPage() {
 
 function SectionTitle({ title }: { title: string }) {
   return (
-    <h2 className="text-xs tracking-widest uppercase text-[#6b3f2d] mb-6">
+    <h2 className="
+      text-xs 
+      tracking-[0.2em] 
+      uppercase 
+      text-[#6b3f2d] 
+      mb-6
+      pb-3
+      border-b border-[#e4dbd2]
+    ">
       {title}
     </h2>
   );
 }
 
-function Input({
-  label,
-  value,
-  onChange,
-  placeholder,
-  required = false,
-}: any) {
+function Input({ label, value, onChange, placeholder, required = false }: any) {
   return (
     <div className="space-y-3">
       <label className="text-xs tracking-widest uppercase text-[#6b3f2d]">
@@ -273,8 +238,9 @@ function Input({
         className="
           w-full
           border
-          border-[#b89f8a]
-          bg-white
+          border-[#d4c6b8]
+          bg-[#fffdfb]
+          rounded-lg
           px-4
           py-3
           text-sm
@@ -288,7 +254,6 @@ function Input({
     </div>
   );
 }
-
 
 function Textarea({ label, value, onChange, rows, placeholder }: any) {
   return (
@@ -305,8 +270,9 @@ function Textarea({ label, value, onChange, rows, placeholder }: any) {
         className="
           w-full
           border
-          border-[#b89f8a]
-          bg-white
+          border-[#d4c6b8]
+          bg-[#fffdfb]
+          rounded-lg
           px-4
           py-3
           text-sm
@@ -322,7 +288,6 @@ function Textarea({ label, value, onChange, rows, placeholder }: any) {
   );
 }
 
-
 function Select({ label, value, onChange, options }: any) {
   return (
     <div className="space-y-3">
@@ -336,8 +301,9 @@ function Select({ label, value, onChange, options }: any) {
         className="
           w-full
           border
-          border-[#b89f8a]
-          bg-white
+          border-[#d4c6b8]
+          bg-[#fffdfb]
+          rounded-lg
           px-4
           py-3
           text-sm
@@ -355,4 +321,3 @@ function Select({ label, value, onChange, options }: any) {
     </div>
   );
 }
-

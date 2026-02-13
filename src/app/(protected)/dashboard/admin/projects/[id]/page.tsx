@@ -4,6 +4,10 @@
 
 
 
+
+
+
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -94,11 +98,11 @@ export default function EditProjectPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f6f1eb] px-6 py-16 flex justify-center">
-      {/* CENTERED CONTAINER */}
+    <main className="min-h-screen bg-[#f4efe8] px-6 py-20 flex justify-center">
       <div className="w-full max-w-4xl">
+
         {/* HEADER */}
-        <div className="mb-10 text-center">
+        <div className="mb-12 text-center">
           <h1 className="text-3xl font-cormorant text-[#6b3f2d]">
             Edit Project
           </h1>
@@ -108,8 +112,14 @@ export default function EditProjectPage() {
         </div>
 
         {/* FORM CARD */}
-        <div className="bg-white border border-[#d6c6b8] p-10">
-          <div className="grid grid-cols-2 gap-8">
+        <div className="
+          bg-white
+          rounded-2xl
+          border border-[#e1d6cb]
+          shadow-[0_20px_60px_rgba(0,0,0,0.06)]
+          p-12
+        ">
+          <div className="grid grid-cols-2 gap-x-10 gap-y-8">
             <Field label="Title" value={title} onChange={setTitle} />
             <Field label="Slug" value={slug} onChange={setSlug} />
 
@@ -135,16 +145,12 @@ export default function EditProjectPage() {
             />
 
             <Field label="Location" value={location} onChange={setLocation} />
-            <Field
-              label="Photographer"
-              value={photographer}
-              onChange={setPhotographer}
-            />
+            <Field label="Photographer" value={photographer} onChange={setPhotographer} />
             <Field label="Stylist" value={stylist} onChange={setStylist} />
           </div>
 
           {/* DESCRIPTION */}
-          <div className="mt-8">
+          <div className="mt-10">
             <Textarea
               label="Description"
               value={description}
@@ -153,7 +159,7 @@ export default function EditProjectPage() {
           </div>
 
           {/* FURNITURE */}
-          <div className="mt-8">
+          <div className="mt-10">
             <Field
               label="Furniture (comma separated)"
               value={furniture}
@@ -163,17 +169,34 @@ export default function EditProjectPage() {
           </div>
 
           {/* ACTIONS */}
-          <div className="mt-12 flex justify-center gap-6">
+          <div className="mt-14 flex justify-center gap-6">
             <button
               onClick={handleSave}
-              className="bg-[#6b3f2d] text-white px-12 py-3 text-xs tracking-widest uppercase hover:opacity-90 transition"
+              className="
+                bg-[#6b3f2d]
+                text-white
+                px-12 py-3
+                text-xs tracking-widest uppercase
+                rounded-full
+                hover:bg-[#5a3426]
+                transition
+              "
             >
               Save Changes
             </button>
 
             <button
               onClick={() => router.back()}
-              className="border border-[#6b3f2d] px-12 py-3 text-xs tracking-widest uppercase text-[#6b3f2d] hover:bg-[#6b3f2d] hover:text-white transition"
+              className="
+                border border-[#6b3f2d]
+                px-12 py-3
+                text-xs tracking-widest uppercase
+                text-[#6b3f2d]
+                rounded-full
+                hover:bg-[#6b3f2d]
+                hover:text-white
+                transition
+              "
             >
               Cancel
             </button>
@@ -196,7 +219,17 @@ function Field({ label, value, onChange, placeholder }: any) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full border border-[#6b3f2d] px-4 py-3 text-sm focus:outline-none"
+        className="
+          w-full
+          rounded-md
+          border border-[#c9b8a6]
+          px-4 py-3
+          text-sm
+          focus:outline-none
+          focus:border-[#6b3f2d]
+          focus:ring-2 focus:ring-[#6b3f2d]/20
+          transition
+        "
       />
     </div>
   );
@@ -212,7 +245,18 @@ function Textarea({ label, value, onChange }: any) {
         rows={3}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full border border-[#6b3f2d] px-4 py-3 text-sm focus:outline-none resize-none"
+        className="
+          w-full
+          rounded-md
+          border border-[#c9b8a6]
+          px-4 py-3
+          text-sm
+          resize-none
+          focus:outline-none
+          focus:border-[#6b3f2d]
+          focus:ring-2 focus:ring-[#6b3f2d]/20
+          transition
+        "
       />
     </div>
   );
@@ -227,7 +271,18 @@ function Select({ label, value, options, onChange }: any) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full border border-[#6b3f2d] px-4 py-3 text-sm bg-white"
+        className="
+          w-full
+          rounded-md
+          border border-[#c9b8a6]
+          bg-white
+          px-4 py-3
+          text-sm
+          focus:outline-none
+          focus:border-[#6b3f2d]
+          focus:ring-2 focus:ring-[#6b3f2d]/20
+          transition
+        "
       >
         {options.map((opt: string) => (
           <option key={opt} value={opt}>
